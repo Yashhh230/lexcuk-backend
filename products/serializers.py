@@ -10,6 +10,11 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = ['id', 'image', 'order']
 
     def get_image(self, obj):
+        import os
+        name = obj.image.name if obj.image else ''
+        cloud = os.getenv('CLOUDINARY_CLOUD_NAME', '')
+        if cloud and name and not name.startswith('http'):
+            return f'https://res.cloudinary.com/{cloud}/image/upload/{name}'
         request = self.context.get('request')
         if request:
             return request.build_absolute_uri(obj.image.url)
