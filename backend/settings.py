@@ -73,6 +73,7 @@ SIMPLE_JWT = {
 
 CORS_ALLOWED_ORIGINS = [os.getenv('CLIENT_URL', 'http://localhost:5173')]
 CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = [os.getenv('CSRF_TRUSTED_ORIGINS', 'http://localhost:8000')]
 
 AUTH_PASSWORD_VALIDATORS = []
 
